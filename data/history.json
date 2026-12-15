@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-15T19:02:00-03:00",
+  "updated_at": "2026-12-15T19:59:00-03:00",
   "entries": [
     {
       "date": "2026-12-15",
-      "collected_at": "2026-12-15T19:02:00-03:00",
+      "collected_at": "2026-12-15T19:59:00-03:00",
       "youtube": {
         "br": {
           "name": "Achadinhos e Ofertas Relâmpago",
           "subscribers": 6,
-          "views_48h": 553,
+          "views_48h": 552,
           "views_28d": 8705,
           "watch_hours_28d": 5.8
         },
         "us": {
           "name": "Daily Smart Finds US",
           "subscribers": 1,
-          "views_48h": 335,
+          "views_48h": 336,
           "views_28d": 5114,
           "watch_hours_28d": 2.5
         }
@@ -136,7 +136,7 @@
           ]
         }
       },
-      "notes": "Atualização 19:02 BRT: YT BR 553 (-15 vs 18h04), YT EUA 335 (-1). ML Hub marcou 0 (Dash segue em 133 cliques / 8 pedidos / R$ 146 EM REVISÃO). Alerta workflow BR: 1 falha por conflito git em data/deals.db."
+      "notes": "Atualização 19:59 BRT: YT BR 552 (-1 vs 19h02), YT EUA 336 (+1 vs 19h02). ML Dash mantém 133 cliques / 8 pedidos / R$ 146 EM REVISÃO."
     }
   ]
 }
