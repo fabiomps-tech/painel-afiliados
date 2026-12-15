@@ -1,38 +1,38 @@
 {
-  "updated_at": "2026-12-15T19:59:00-03:00",
+  "updated_at": "2026-12-15T20:58:00-03:00",
   "entries": [
     {
       "date": "2026-12-15",
-      "collected_at": "2026-12-15T19:59:00-03:00",
+      "collected_at": "2026-12-15T20:58:00-03:00",
       "youtube": {
         "br": {
           "name": "Achadinhos e Ofertas Relâmpago",
-          "subscribers": 6,
-          "views_48h": 552,
+          "subscribers": 7,
+          "views_48h": 575,
           "views_28d": 8705,
           "watch_hours_28d": 5.8
         },
         "us": {
           "name": "Daily Smart Finds US",
           "subscribers": 1,
-          "views_48h": 336,
+          "views_48h": 320,
           "views_28d": 5114,
           "watch_hours_28d": 2.5
         }
       },
       "affiliates": {
         "mercado_livre": {
-          "period": "08 a 14/dez (Dash, atualizado 15/dez)",
+          "period": "08 a 14/dez (Dash) · até 15/dez (Hub 7d)",
           "clicks": 133,
           "clicks_month": 144,
-          "clicks_7d_hub": 0,
+          "clicks_7d_hub": 138,
           "buyers": 4,
           "orders": 8,
-          "orders_7d_hub": 0,
+          "orders_7d_hub": 9,
           "gross_sales_brl": 1598.52,
           "estimated_earnings_brl": 146.0,
-          "estimated_earnings_7d_hub_brl": 0.0,
-          "status": "8 vendas EM REVISÃO (Dash) · Hub exibiu 0 nesta leitura",
+          "estimated_earnings_7d_hub_brl": 148.95,
+          "status": "8 vendas EM REVISÃO (Dash) · 9 pedidos / R$ 148,95 no Hub 7d",
           "breakdown": {
             "parceria_ml": 79.74,
             "parceria_vendedor": 55.99,
@@ -136,7 +136,7 @@
           ]
         }
       },
-      "notes": "Atualização 19:59 BRT: YT BR 552 (-1 vs 19h02), YT EUA 336 (+1 vs 19h02). ML Dash mantém 133 cliques / 8 pedidos / R$ 146 EM REVISÃO."
+      "notes": "Atualização 20:58 BRT: YT BR subiu para 7 inscritos (+1) e 575 views 48h (+23); YT EUA 320 (-16). ML Hub normalizou em 138 cliques / 9 pedidos / R$ 148,95."
     }
   ]
 }
