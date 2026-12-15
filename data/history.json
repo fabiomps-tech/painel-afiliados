@@ -1,36 +1,38 @@
 {
-  "updated_at": "2026-12-15T16:58:00-03:00",
+  "updated_at": "2026-12-15T18:04:00-03:00",
   "entries": [
     {
       "date": "2026-12-15",
-      "collected_at": "2026-12-15T16:58:00-03:00",
+      "collected_at": "2026-12-15T18:04:00-03:00",
       "youtube": {
         "br": {
           "name": "Achadinhos e Ofertas Relâmpago",
           "subscribers": 6,
-          "views_48h": 567,
+          "views_48h": 568,
           "views_28d": 8705,
           "watch_hours_28d": 5.8
         },
         "us": {
           "name": "Daily Smart Finds US",
           "subscribers": 1,
-          "views_48h": 334,
+          "views_48h": 336,
           "views_28d": 5114,
           "watch_hours_28d": 2.5
         }
       },
       "affiliates": {
         "mercado_livre": {
-          "period": "08 a 14/dez (atualizado 15/dez)",
+          "period": "08 a 14/dez (Dash) · até 15/dez (Hub 7d)",
           "clicks": 133,
-          "clicks_7d_hub": 125,
+          "clicks_month": 144,
+          "clicks_7d_hub": 137,
           "buyers": 4,
           "orders": 8,
-          "orders_7d_hub": 8,
+          "orders_7d_hub": 9,
           "gross_sales_brl": 1598.52,
           "estimated_earnings_brl": 146.0,
-          "status": "8 vendas EM REVISÃO",
+          "estimated_earnings_7d_hub_brl": 147.32,
+          "status": "8 vendas EM REVISÃO (Dash) · 9 pedidos no Hub 7d",
           "breakdown": {
             "parceria_ml": 79.74,
             "parceria_vendedor": 55.99,
@@ -134,7 +136,7 @@
           ]
         }
       },
-      "notes": "Atualização 16:58 BRT: ML Hub subiu para 125 cliques / 8 pedidos (R$ 135,85); YT BR 567 (48h) / 8.705 (28d); YT EUA 334 (48h) / 5.114 (28d)."
+      "notes": "Atualização 18:04 BRT: ML Hub subiu para 137 cliques / 9 pedidos (+1 novo) / R$ 147,32; YT BR 568 (48h) / 8.705 (28d); YT EUA 336 (48h) / 5.114 (28d)."
     }
   ]
 }
