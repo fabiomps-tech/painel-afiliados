@@ -1,0 +1,28 @@
+{
+  "synced_at": "2026-12-15T16:37:22Z",
+  "br_social_24h": {
+    "youtube_uploaded": 0,
+    "youtube_published": 0,
+    "instagram_uploaded": 0,
+    "tiktok_uploaded": 0
+  },
+  "br_youtube_cloud_history": [],
+  "workflows": {
+    "br": {
+      "repo": "fabiomps-tech/achadinhos-ofertas",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get issuer certificate (_ssl.c:1006)>",
+      "success": 0,
+      "total": 0,
+      "runs": []
+    },
+    "us": {
+      "repo": "fabiomps-tech/us-deals-engine",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get issuer certificate (_ssl.c:1006)>",
+      "success": 0,
+      "total": 0,
+      "runs": []
+    }
+  },
+  "br_social_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get issuer certificate (_ssl.c:1006)>",
+  "br_metrics_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get issuer certificate (_ssl.c:1006)>"
+}

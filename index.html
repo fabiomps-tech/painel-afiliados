@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Automático — Views, Cliques e Vendas (BR + EUA)</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #131a2e;
+      --card-border: #222d4d;
+      --text: #e8eefc;
+      --muted: #93a4c8;
+      --accent: #3b82f6;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --purple: #a855f7;
+      --cyan: #06b6d4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #162244 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+      line-height: 1.5;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    h1 { font-size: 1.65rem; font-weight: 700; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .pill-green { background: rgba(34, 197, 94, 0.14); color: #86efac; border-color: rgba(34, 197, 94, 0.35); }
+    .pill-amber { background: rgba(245, 158, 11, 0.14); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
+    .pill-red { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+    .pill-blue { background: rgba(59, 130, 246, 0.14); color: #93c5fd; border-color: rgba(59, 130, 246, 0.35); }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+    }
+    .kpi-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-value { font-size: 1.85rem; font-weight: 800; margin: 6px 0 4px; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 0.83rem; color: var(--muted); }
+    .delta-pos { color: var(--green); font-weight: 600; }
+    .delta-neg { color: var(--red); font-weight: 600; }
+
+    h2 { font-size: 1.05rem; font-weight: 700; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .chart-wrap { position: relative; height: 250px; width: 100%; }
+
+    .aff-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px dashed rgba(147, 164, 200, 0.16);
+      font-size: 0.9rem;
+    }
+    .aff-row:last-child { border-bottom: none; }
+    .aff-key { color: var(--muted); }
+    .aff-val { font-weight: 600; text-align: right; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--card-border); }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .table-scroll { overflow-x: auto; }
+    .health-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 32px; }
+    a { color: #93c5fd; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    @media (max-width: 640px) {
+      .meta { align-items: flex-start; }
+      h1 { font-size: 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Painel Automático — Views, Cliques e Vendas</h1>
+        <div class="subtitle">Canal Brasil (Achadinhos e Ofertas Relâmpago) · Canal EUA (Daily Smart Finds US)</div>
+      </div>
+      <div class="meta">
+        <span id="last-panel-sync" class="pill pill-blue">Carregando dados...</span>
+        <span id="last-cloud-sync">Sync nuvem: --</span>
+      </div>
+    </header>
+
+    <section class="grid-4" id="kpi-grid"></section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>
+          <span>Cliques Diários — Amazon Associates US</span>
+          <span class="pill pill-amber" id="us-clicks-badge">--</span>
+        </h2>
+        <div class="chart-wrap"><canvas id="chartUsClicks"></canvas></div>
+      </div>
+      <div class="card">
+        <h2>
+          <span>YouTube — Brasil vs. EUA</span>
+          <span class="pill pill-blue" id="yt-total-badge">--</span>
+        </h2>
+        <div class="chart-wrap"><canvas id="chartYtCompare"></canvas></div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2><span>Mercado Livre Afiliados (Brasil)</span><span class="pill pill-amber" id="ml-status">--</span></h2>
+        <div id="ml-details"></div>
+      </div>
+      <div class="card">
+        <h2><span>Influenciador Magalu (Brasil)</span><span class="pill pill-blue" id="magalu-status">--</span></h2>
+        <div id="magalu-details"></div>
+      </div>
+      <div class="card">
+        <h2><span>Amazon Associates US (EUA)</span><span class="pill pill-amber" id="amus-status">--</span></h2>
+        <div id="amus-details"></div>
+      </div>
+      <div class="card">
+        <h2><span>Shopee Afiliados (Brasil)</span><span class="pill pill-blue" id="shopee-status">--</span></h2>
+        <div id="shopee-details"></div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom: 24px;">
+      <h2>
+        <span>Saúde da Operação na Nuvem (Últimas 24h)</span>
+        <span class="pill pill-green" id="health-badge">Automático a cada 6h</span>
+      </h2>
+      <div class="grid-2" style="margin-bottom: 0;" id="health-grid"></div>
+    </section>
+
+    <section class="card">
+      <h2><span>Histórico de Relatórios Diários</span><span class="pill pill-blue" id="history-count">--</span></h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>YT BR (48h / 28d)</th>
+              <th>YT EUA (48h / 28d)</th>
+              <th>ML Cliques / Pedidos</th>
+              <th>ML Ganho Est.</th>
+              <th>Magalu (Mês / Acum.)</th>
+              <th>Amazon US Cliques (Mês)</th>
+              <th>Shopee (7d)</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      Atualizado automaticamente via GitHub Actions (saúde/nuvem a cada 6h) e Relatório Diário (07:00 BRT) ·
+      <a href="https://github.com/fabiomps-tech/painel-afiliados" target="_blank" rel="noopener">Repositório no GitHub</a>
+    </footer>
+  </div>
+
+  <script>
+    const fmtBRL = (v) => (v ?? 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    const fmtUSD = (v) => (v ?? 0).toLocaleString("en-US", { style: "currency", currency: "USD" });
+    const fmtNum = (v) => (v ?? 0).toLocaleString("pt-BR");
+
+    function deltaHtml(curr, prev, suffix = "") {
+      if (prev === undefined || prev === null) return "";
+      const d = curr - prev;
+      if (d === 0) return `<span style="color:var(--muted)"> (0${suffix})</span>`;
+      const cls = d > 0 ? "delta-pos" : "delta-neg";
+      const sign = d > 0 ? "+" : "";
+      return ` <span class="${cls}">(${sign}${fmtNum(d)}${suffix})</span>`;
+    }
+
+    function rowsHtml(items) {
+      return items.map(([k, v]) => `
+        <div class="aff-row">
+          <span class="aff-key">${k}</span>
+          <span class="aff-val">${v}</span>
+        </div>
+      `).join("");
+    }
+
+    async function loadDashboard() {
+      const bust = `?t=${Date.now()}`;
+      const [histRes, cloudRes] = await Promise.all([
+        fetch("data/history.json" + bust),
+        fetch("data/cloud_live.json" + bust).catch(() => null),
+      ]);
+      const hist = await histRes.json();
+      const cloud = cloudRes && cloudRes.ok ? await cloudRes.json() : null;
+
+      const entries = hist.entries || [];
+      const latest = entries[entries.length - 1];
+      const prev = entries.length > 1 ? entries[entries.length - 2] : null;
+      if (!latest) return;
+
+      document.getElementById("last-panel-sync").textContent = `Painéis: ${latest.date} (${latest.collected_at.slice(11, 16)} BRT)`;
+      if (cloud && cloud.synced_at) {
+        const dt = new Date(cloud.synced_at);
+        document.getElementById("last-cloud-sync").textContent = `Sync nuvem: ${dt.toLocaleString("pt-BR")}`;
+      }
+
+      const ytBr = latest.youtube.br;
+      const ytUs = latest.youtube.us;
+      const ml = latest.affiliates.mercado_livre;
+      const mg = latest.affiliates.magalu;
+      const sh = latest.affiliates.shopee;
+      const am = latest.affiliates.amazon_us;
+
+      const totalViews48 = ytBr.views_48h + ytUs.views_48h;
+      const prevViews48 = prev ? prev.youtube.br.views_48h + prev.youtube.us.views_48h : null;
+      const totalBRL = (ml.estimated_earnings_brl || 0) + (mg.earnings_month_brl || 0) + (sh.estimated_commission_brl || 0);
+
+      document.getElementById("kpi-grid").innerHTML = `
+        <div class="card">
+          <div class="kpi-label">Ganho Estimado (Mês / 7d)</div>
+          <div class="kpi-value" style="color:var(--green)">${fmtBRL(totalBRL)}</div>
+          <div class="kpi-sub">ML: ${fmtBRL(ml.estimated_earnings_brl)} · Magalu acum.: ${fmtBRL(mg.accumulated_unpaid_brl)}</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Vendas Brutas (Mercado Livre)</div>
+          <div class="kpi-value">${fmtBRL(ml.gross_sales_brl)}</div>
+          <div class="kpi-sub">${ml.orders} pedidos · ${ml.buyers} compradores (${ml.status})</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Views 48h (BR + EUA)</div>
+          <div class="kpi-value" style="color:var(--cyan)">${fmtNum(totalViews48)}${deltaHtml(totalViews48, prevViews48)}</div>
+          <div class="kpi-sub">BR: ${fmtNum(ytBr.views_48h)} · EUA: ${fmtNum(ytUs.views_48h)}</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Cliques Afiliados</div>
+          <div class="kpi-value" style="color:var(--amber)">${fmtNum(ml.clicks + am.clicks_month + sh.clicks_7d)}</div>
+          <div class="kpi-sub">ML: ${fmtNum(ml.clicks)} · Amazon US (mês): ${fmtNum(am.clicks_month)} · Shopee (7d): ${fmtNum(sh.clicks_7d)}</div>
+        </div>
+      `;
+
+      // Chart 1: Amazon US Daily Clicks
+      const daily = am.daily_clicks || [];
+      const lastDay = daily[daily.length - 1];
+      document.getElementById("us-clicks-badge").textContent = lastDay ? `Último dia (${lastDay.date.slice(5)}): ${lastDay.clicks} cliques` : "Sem série";
+      new Chart(document.getElementById("chartUsClicks"), {
+        type: "line",
+        data: {
+          labels: daily.map(d => d.date.slice(5)),
+          datasets: [{
+            label: "Cliques/dia (Amazon US)",
+            data: daily.map(d => d.clicks),
+            borderColor: "#f59e0b",
+            backgroundColor: "rgba(245, 158, 11, 0.16)",
+            fill: true,
+            tension: 0.3,
+            pointRadius: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: "#93a4c8" }, grid: { color: "rgba(147,164,200,0.08)" } },
+            y: { beginAtZero: true, ticks: { color: "#93a4c8" }, grid: { color: "rgba(147,164,200,0.08)" } }
+          }
+        }
+      });
+
+      // Chart 2: YouTube BR vs US
+      document.getElementById("yt-total-badge").textContent = `28d: ${fmtNum(ytBr.views_28d + ytUs.views_28d)} views`;
+      new Chart(document.getElementById("chartYtCompare"), {
+        type: "bar",
+        data: {
+          labels: ["Views 48h", "Views 28d (÷10)", "Inscritos (×100)"],
+          datasets: [
+            {
+              label: "Brasil",
+              data: [ytBr.views_48h, Math.round(ytBr.views_28d / 10), ytBr.subscribers * 100],
+              backgroundColor: "rgba(34, 197, 94, 0.75)",
+              borderRadius: 6
+            },
+            {
+              label: "EUA",
+              data: [ytUs.views_48h, Math.round(ytUs.views_28d / 10), ytUs.subscribers * 100],
+              backgroundColor: "rgba(59, 130, 246, 0.75)",
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: "#e8eefc" } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const i = ctx.dataIndex;
+                  const isBr = ctx.datasetIndex === 0;
+                  const src = isBr ? ytBr : ytUs;
+                  if (i === 0) return `${ctx.dataset.label}: ${fmtNum(src.views_48h)} views (48h)`;
+                  if (i === 1) return `${ctx.dataset.label}: ${fmtNum(src.views_28d)} views (28d)`;
+                  return `${ctx.dataset.label}: ${fmtNum(src.subscribers)} inscritos`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: { ticks: { color: "#93a4c8" }, grid: { display: false } },
+            y: { beginAtZero: true, ticks: { color: "#93a4c8" }, grid: { color: "rgba(147,164,200,0.08)" } }
+          }
+        }
+      });
+
+      // Affiliate Cards
+      document.getElementById("ml-status").textContent = ml.status;
+      document.getElementById("ml-details").innerHTML = rowsHtml([
+        ["Período", ml.period],
+        ["Cliques (Dashboard / Hub 7d)", `${fmtNum(ml.clicks)} / ${fmtNum(ml.clicks_7d_hub)}`],
+        ["Compradores / Pedidos", `${fmtNum(ml.buyers)} / ${fmtNum(ml.orders)}`],
+        ["Vendas Brutas", fmtBRL(ml.gross_sales_brl)],
+        ["Ganho Estimado", `<span style="color:var(--green)">${fmtBRL(ml.estimated_earnings_brl)}</span>`],
+        ["Detalhamento", `ML ${fmtBRL(ml.breakdown.parceria_ml)} · Vend. ${fmtBRL(ml.breakdown.parceria_vendedor)} · Marca ${fmtBRL(ml.breakdown.patrocinado_marca)}`]
+      ]);
+
+      document.getElementById("magalu-status").textContent = mg.level;
+      document.getElementById("magalu-details").innerHTML = rowsHtml([
+        ["Loja / Período", `${mg.store} · ${mg.period}`],
+        ["Cliques / Visitas", "Não exibido pelo painel"],
+        ["Pedidos no Mês", fmtNum(mg.orders_month)],
+        ["Comissão no Mês", fmtBRL(mg.earnings_month_brl)],
+        ["Saldo Acumulado a Receber", `<span style="color:var(--cyan)">${fmtBRL(mg.accumulated_unpaid_brl)}</span>`],
+        ["Cadastro", `${mg.profile_progress_pct}% concluído`]
+      ]);
+
+      document.getElementById("amus-status").textContent = am.ordered_items > 0 ? `${am.ordered_items} pedidos` : "0 pedidos";
+      document.getElementById("amus-details").innerHTML = rowsHtml([
+        ["Store ID", am.store_id],
+        ["Última atualização", am.last_updated],
+        ["Cliques (Mês / 30 dias)", `${fmtNum(am.clicks_month)} / ${fmtNum(am.clicks_30d)}`],
+        ["Itens Pedidos / Enviados", `${fmtNum(am.ordered_items)} / ${fmtNum(am.shipped_items)}`],
+        ["Ganhos Totais", fmtUSD(am.earnings_usd)]
+      ]);
+
+      document.getElementById("shopee-status").textContent = sh.status;
+      document.getElementById("shopee-details").innerHTML = rowsHtml([
+        ["Período", sh.period],
+        ["Cliques (Dia / 7d / 30d)", `${fmtNum(sh.clicks_day)} / ${fmtNum(sh.clicks_7d)} / ${fmtNum(sh.clicks_30d)}`],
+        ["Pedidos", fmtNum(sh.orders)],
+        ["Comissão Estimada", fmtBRL(sh.estimated_commission_brl)]
+      ]);
+
+      // Cloud Health
+      if (cloud) {
+        const s24 = cloud.br_social_24h || {};
+        const wfBr = (cloud.workflows && cloud.workflows.br) || {};
+        const wfUs = (cloud.workflows && cloud.workflows.us) || {};
+        const badgeCls = (wf) => wf.success === wf.total && wf.total > 0 ? "pill-green" : "pill-amber";
+        document.getElementById("health-grid").innerHTML = `
+          <div>
+            <div class="aff-row"><span class="aff-key">Brasil — Uploads YouTube (24h)</span><span class="aff-val">${fmtNum(s24.youtube_uploaded)} enviados · ${fmtNum(s24.youtube_published)} no ar</span></div>
+            <div class="aff-row"><span class="aff-key">Brasil — Reels Instagram (24h)</span><span class="aff-val">${fmtNum(s24.instagram_uploaded)} publicados</span></div>
+            <div class="aff-row"><span class="aff-key">Workflows Brasil (achadinhos-ofertas)</span><span class="aff-val"><span class="pill ${badgeCls(wfBr)}">${wfBr.success || 0}/${wfBr.total || 0} OK</span></span></div>
+          </div>
+          <div>
+            <div class="aff-row"><span class="aff-key">Workflows EUA (us-deals-engine)</span><span class="aff-val"><span class="pill ${badgeCls(wfUs)}">${wfUs.success || 0}/${wfUs.total || 0} OK</span></span></div>
+            <div class="aff-row"><span class="aff-key">Último status Brasil</span><span class="aff-val">${wfBr.latest_status || "--"}</span></div>
+            <div class="aff-row"><span class="aff-key">Último status EUA</span><span class="aff-val">${wfUs.latest_status || "--"}</span></div>
+          </div>
+        `;
+      }
+
+      // History Table
+      document.getElementById("history-count").textContent = `${entries.length} ${entries.length === 1 ? "registro" : "registros"}`;
+      document.getElementById("history-tbody").innerHTML = [...entries].reverse().map(e => `
+        <tr>
+          <td><strong>${e.date}</strong></td>
+          <td>${fmtNum(e.youtube.br.views_48h)} / ${fmtNum(e.youtube.br.views_28d)}</td>
+          <td>${fmtNum(e.youtube.us.views_48h)} / ${fmtNum(e.youtube.us.views_28d)}</td>
+          <td>${fmtNum(e.affiliates.mercado_livre.clicks)} / ${fmtNum(e.affiliates.mercado_livre.orders)}</td>
+          <td style="color:var(--green)"><strong>${fmtBRL(e.affiliates.mercado_livre.estimated_earnings_brl)}</strong></td>
+          <td>${fmtBRL(e.affiliates.magalu.earnings_month_brl)} / ${fmtBRL(e.affiliates.magalu.accumulated_unpaid_brl)}</td>
+          <td>${fmtNum(e.affiliates.amazon_us.clicks_month)}</td>
+          <td>${fmtNum(e.affiliates.shopee.clicks_7d)}</td>
+        </tr>
+      `).join("");
+    }
+
+    loadDashboard();
+  </script>
+</body>
+</html>
