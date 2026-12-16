@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T00:59:00-03:00",
+  "updated_at": "2026-12-16T02:04:00-03:00",
   "entries": [
     {
       "date": "2026-12-15",
@@ -140,36 +140,36 @@
     },
     {
       "date": "2026-12-16",
-      "collected_at": "2026-12-16T00:59:00-03:00",
+      "collected_at": "2026-12-16T02:04:00-03:00",
       "youtube": {
         "br": {
           "name": "Achadinhos e Ofertas Relâmpago",
           "subscribers": 7,
-          "views_48h": 546,
+          "views_48h": 547,
           "views_28d": 8705,
           "watch_hours_28d": 5.8
         },
         "us": {
           "name": "Daily Smart Finds US",
           "subscribers": 1,
-          "views_48h": 228,
+          "views_48h": 222,
           "views_28d": 5114,
           "watch_hours_28d": 2.5
         }
       },
       "affiliates": {
         "mercado_livre": {
-          "period": "08 a 14/dez (Dash, atualizado 16/dez) · até 16/dez (Hub 7d)",
+          "period": "08 a 14/dez (Dash, atualizado 16/dez) · 09 a 16/dez (Hub 7d)",
           "clicks": 133,
           "clicks_month": 144,
           "clicks_30d": 166,
-          "clicks_7d_hub": 144,
+          "clicks_7d_hub": 136,
           "buyers": 4,
           "orders": 8,
-          "orders_7d_hub": 9,
+          "orders_7d_hub": 8,
           "gross_sales_brl": 1598.52,
           "estimated_earnings_brl": 146.0,
-          "status": "8 vendas EM REVISÃO (Dash) · 144 cliques / 9 pedidos no Hub 7d",
+          "status": "8 vendas EM REVISÃO (Dash) · 136 cliques / 8 pedidos no Hub 7d",
           "breakdown": {
             "parceria_ml": 79.74,
             "parceria_vendedor": 55.99,
@@ -199,7 +199,7 @@
         },
         "amazon_us": {
           "store_id": "dailysmar0dac-20",
-          "last_updated": "Dec 15 2026 17:35 PST",
+          "last_updated": "Dec 15 2026 20:35 PST",
           "clicks_month": 643,
           "clicks_30d": 695,
           "ordered_items": 0,
@@ -273,7 +273,7 @@
           ]
         }
       },
-      "notes": "Primeiro registro de 16/12 (00:59 BRT): YT BR 546 (-8 vs 15/12 23h57), YT EUA 228 (-9). ML Hub estabilizou em 144 cliques / 9 pedidos; Dash mantém 133 cliques / 8 pedidos / R$ 146 EM REVISÃO."
+      "notes": "Atualização 16/12 (02:04 BRT): YT BR 547 (+1 vs 00h59), YT EUA 222 (-6). ML Hub virou janela 09-16/12 com 136 cliques / 8 pedidos; Dash mantém 133 cliques / 8 pedidos / R$ 146 EM REVISÃO."
     }
   ]
 }
