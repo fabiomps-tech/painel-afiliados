@@ -1,28 +1,155 @@
 {
-  "synced_at": "2026-12-15T16:37:22Z",
+  "synced_at": "2026-12-16T08:52:17Z",
   "br_social_24h": {
-    "youtube_uploaded": 0,
-    "youtube_published": 0,
-    "instagram_uploaded": 0,
+    "youtube_uploaded": 8,
+    "youtube_published": 7,
+    "instagram_uploaded": 4,
     "tiktok_uploaded": 0
   },
-  "br_youtube_cloud_history": [],
+  "br_youtube_cloud_history": [
+    {
+      "date": "2026-12-12",
+      "subscribers": 5,
+      "total_views": 7826,
+      "video_count": 196
+    },
+    {
+      "date": "2026-12-13",
+      "subscribers": 5,
+      "total_views": 7940,
+      "video_count": 199
+    },
+    {
+      "date": "2026-12-14",
+      "subscribers": 5,
+      "total_views": 8251,
+      "video_count": 208
+    },
+    {
+      "date": "2026-12-15",
+      "subscribers": 6,
+      "total_views": 8505,
+      "video_count": 212
+    },
+    {
+      "date": "2026-12-16",
+      "subscribers": 7,
+      "total_views": 8694,
+      "video_count": 218
+    }
+  ],
   "workflows": {
     "br": {
       "repo": "fabiomps-tech/achadinhos-ofertas",
-      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get issuer certificate (_ssl.c:1006)>",
-      "success": 0,
-      "total": 0,
-      "runs": []
+      "success": 8,
+      "total": 8,
+      "latest_status": "success",
+      "runs": [
+        {
+          "name": "Tick (despertador externo)",
+          "conclusion": "success",
+          "created_at": "2026-12-16T08:00:10Z",
+          "url": "https://github.com/fabiomps-tech/achadinhos-ofertas/actions/runs/49748908662"
+        },
+        {
+          "name": "Render and publish Shorts",
+          "conclusion": "success",
+          "created_at": "2026-12-16T07:44:04Z",
+          "url": "https://github.com/fabiomps-tech/achadinhos-ofertas/actions/runs/49746430111"
+        },
+        {
+          "name": "Tick (despertador externo)",
+          "conclusion": "success",
+          "created_at": "2026-12-16T07:00:12Z",
+          "url": "https://github.com/fabiomps-tech/achadinhos-ofertas/actions/runs/49739740201"
+        },
+        {
+          "name": "Update deals and deploy Cloudflare Pages",
+          "conclusion": "success",
+          "created_at": "2026-12-16T06:00:19Z",
+          "url": "https://github.com/fabiomps-tech/achadinhos-ofertas/actions/runs/49731038998"
+        },
+        {
+          "name": "Tick (despertador externo)",
+          "conclusion": "success",
+          "created_at": "2026-12-16T06:00:10Z",
+          "url": "https://github.com/fabiomps-tech/achadinhos-ofertas/actions/runs/49731012107"
+        },
+        {
+          "name": "Update deals and deploy Cloudflare Pages",
+          "conclusion": "success",
+          "created_at": "2026-12-16T05:57:54Z",
+          "url": "https://github.com/fabiomps-tech/achadinhos-ofertas/actions/runs/49730709745"
+        },
+        {
+          "name": "Render and publish Shorts",
+          "conclusion": "success",
+          "created_at": "2026-12-16T05:10:39Z",
+          "url": "https://github.com/fabiomps-tech/achadinhos-ofertas/actions/runs/49724205884"
+        },
+        {
+          "name": "Tick (despertador externo)",
+          "conclusion": "success",
+          "created_at": "2026-12-16T05:00:10Z",
+          "url": "https://github.com/fabiomps-tech/achadinhos-ofertas/actions/runs/49722738713"
+        }
+      ]
     },
     "us": {
       "repo": "fabiomps-tech/us-deals-engine",
-      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get issuer certificate (_ssl.c:1006)>",
-      "success": 0,
-      "total": 0,
-      "runs": []
+      "success": 8,
+      "total": 8,
+      "latest_status": "success",
+      "runs": [
+        {
+          "name": "Render Shorts and Pins",
+          "conclusion": "success",
+          "created_at": "2026-12-16T08:50:00Z",
+          "url": "https://github.com/fabiomps-tech/us-deals-engine/actions/runs/49757257752"
+        },
+        {
+          "name": "Tick (despertador externo)",
+          "conclusion": "success",
+          "created_at": "2026-12-16T08:00:16Z",
+          "url": "https://github.com/fabiomps-tech/us-deals-engine/actions/runs/49748926905"
+        },
+        {
+          "name": "Render Shorts and Pins",
+          "conclusion": "success",
+          "created_at": "2026-12-16T07:09:48Z",
+          "url": "https://github.com/fabiomps-tech/us-deals-engine/actions/runs/49741197279"
+        },
+        {
+          "name": "Tick (despertador externo)",
+          "conclusion": "success",
+          "created_at": "2026-12-16T07:00:16Z",
+          "url": "https://github.com/fabiomps-tech/us-deals-engine/actions/runs/49739750633"
+        },
+        {
+          "name": "Update deals and deploy Pages",
+          "conclusion": "success",
+          "created_at": "2026-12-16T06:48:14Z",
+          "url": "https://github.com/fabiomps-tech/us-deals-engine/actions/runs/49738040407"
+        },
+        {
+          "name": "Update deals and deploy Pages",
+          "conclusion": "success",
+          "created_at": "2026-12-16T06:00:26Z",
+          "url": "https://github.com/fabiomps-tech/us-deals-engine/actions/runs/49731056565"
+        },
+        {
+          "name": "Tick (despertador externo)",
+          "conclusion": "success",
+          "created_at": "2026-12-16T06:00:16Z",
+          "url": "https://github.com/fabiomps-tech/us-deals-engine/actions/runs/49731028866"
+        },
+        {
+          "name": "Tick (despertador externo)",
+          "conclusion": "success",
+          "created_at": "2026-12-16T05:00:15Z",
+          "url": "https://github.com/fabiomps-tech/us-deals-engine/actions/runs/49722753881"
+        }
+      ]
     }
-  },
-  "br_social_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get issuer certificate (_ssl.c:1006)>",
-  "br_metrics_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get issuer certificate (_ssl.c:1006)>"
+  }
 }
