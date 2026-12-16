@@ -1,37 +1,39 @@
 {
-  "updated_at": "2026-12-15T21:59:00-03:00",
+  "updated_at": "2026-12-15T23:04:00-03:00",
   "entries": [
     {
       "date": "2026-12-15",
-      "collected_at": "2026-12-15T21:59:00-03:00",
+      "collected_at": "2026-12-15T23:04:00-03:00",
       "youtube": {
         "br": {
           "name": "Achadinhos e Ofertas Relâmpago",
           "subscribers": 7,
-          "views_48h": 569,
+          "views_48h": 559,
           "views_28d": 8705,
           "watch_hours_28d": 5.8
         },
         "us": {
           "name": "Daily Smart Finds US",
           "subscribers": 1,
-          "views_48h": 284,
+          "views_48h": 236,
           "views_28d": 5114,
           "watch_hours_28d": 2.5
         }
       },
       "affiliates": {
         "mercado_livre": {
-          "period": "08 a 14/dez (Dash, atualizado 15/dez)",
+          "period": "08 a 14/dez (Dash) · até 15/dez (Hub 7d)",
           "clicks": 133,
           "clicks_month": 144,
-          "clicks_7d_hub": 35,
+          "clicks_30d": 166,
+          "clicks_7d_hub": 139,
           "buyers": 4,
           "orders": 8,
-          "orders_7d_hub": 2,
+          "orders_7d_hub": 9,
           "gross_sales_brl": 1598.52,
           "estimated_earnings_brl": 146.0,
-          "status": "8 vendas EM REVISÃO (Dash) · Hub capturou 35 cliques / 2 pedidos na hidratação",
+          "estimated_earnings_7d_hub_brl": 148.95,
+          "status": "8 vendas EM REVISÃO (Dash) · 9 pedidos / R$ 148,95 no Hub 7d",
           "breakdown": {
             "parceria_ml": 79.74,
             "parceria_vendedor": 55.99,
@@ -61,7 +63,7 @@
         },
         "amazon_us": {
           "store_id": "dailysmar0dac-20",
-          "last_updated": "Dec 15 2026 04:07 PST",
+          "last_updated": "Dec 15 2026 17:35 PST",
           "clicks_month": 643,
           "clicks_30d": 695,
           "ordered_items": 0,
@@ -135,7 +137,7 @@
           ]
         }
       },
-      "notes": "Atualização 21:59 BRT: YT BR 569 (-6 vs 20h58), YT EUA 284 (-36 vs 20h58). ML Dash mantém 133 cliques / 8 pedidos / R$ 146 EM REVISÃO."
+      "notes": "Atualização 23:04 BRT: ML Hub subiu para 139 cliques / 9 pedidos / R$ 148,95; YT BR 559 (-10 vs 21h59); YT EUA 236 (-48 vs 21h59)."
     }
   ]
 }
