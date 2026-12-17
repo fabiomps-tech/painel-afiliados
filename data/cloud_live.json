@@ -1,8 +1,8 @@
 {
-  "synced_at": "2026-12-16T19:12:27Z",
+  "synced_at": "2026-12-17T01:12:09Z",
   "br_social_24h": {
-    "youtube_uploaded": 8,
-    "youtube_published": 4,
+    "youtube_uploaded": 6,
+    "youtube_published": 5,
     "instagram_uploaded": 3,
     "tiktok_uploaded": 0
   },
@@ -34,8 +34,8 @@
     {
       "date": "2026-12-16",
       "subscribers": 7,
-      "total_views": 8824,
-      "video_count": 218
+      "total_views": 8935,
+      "video_count": 220
     }
   ],
   "workflows": {
@@ -48,50 +48,50 @@
         {
           "name": "Tick (despertador externo)",
           "conclusion": "success",
-          "created_at": "2026-12-16T19:00:11Z",
-          "url": "https://github.com/fabiomps-tech/achadinhos-ofertas/actions/runs/49878813211"
+          "created_at": "2026-12-17T01:00:09Z",
+          "url": "https://github.com/fabiomps-tech/achadinhos-ofertas/actions/runs/49946590640"
         },
         {
           "name": "Update deals and deploy Cloudflare Pages",
           "conclusion": "success",
-          "created_at": "2026-12-16T18:00:21Z",
-          "url": "https://github.com/fabiomps-tech/achadinhos-ofertas/actions/runs/49866209055"
-        },
-        {
-          "name": "Tick (despertador externo)",
-          "conclusion": "success",
-          "created_at": "2026-12-16T18:00:09Z",
-          "url": "https://github.com/fabiomps-tech/achadinhos-ofertas/actions/runs/49866165793"
+          "created_at": "2026-12-17T00:07:39Z",
+          "url": "https://github.com/fabiomps-tech/achadinhos-ofertas/actions/runs/49938273933"
         },
         {
           "name": "Update deals and deploy Cloudflare Pages",
           "conclusion": "success",
-          "created_at": "2026-12-16T17:16:18Z",
-          "url": "https://github.com/fabiomps-tech/achadinhos-ofertas/actions/runs/49856882680"
+          "created_at": "2026-12-17T00:00:18Z",
+          "url": "https://github.com/fabiomps-tech/achadinhos-ofertas/actions/runs/49937043432"
         },
         {
           "name": "Tick (despertador externo)",
           "conclusion": "success",
-          "created_at": "2026-12-16T17:00:10Z",
-          "url": "https://github.com/fabiomps-tech/achadinhos-ofertas/actions/runs/49853305089"
+          "created_at": "2026-12-17T00:00:09Z",
+          "url": "https://github.com/fabiomps-tech/achadinhos-ofertas/actions/runs/49937016933"
         },
         {
           "name": "Render and publish Shorts",
           "conclusion": "success",
-          "created_at": "2026-12-16T16:00:18Z",
-          "url": "https://github.com/fabiomps-tech/achadinhos-ofertas/actions/runs/49840115712"
+          "created_at": "2026-12-16T23:08:39Z",
+          "url": "https://github.com/fabiomps-tech/achadinhos-ofertas/actions/runs/49928362318"
         },
         {
           "name": "Tick (despertador externo)",
           "conclusion": "success",
-          "created_at": "2026-12-16T16:00:09Z",
-          "url": "https://github.com/fabiomps-tech/achadinhos-ofertas/actions/runs/49840081465"
+          "created_at": "2026-12-16T23:00:10Z",
+          "url": "https://github.com/fabiomps-tech/achadinhos-ofertas/actions/runs/49926791685"
         },
         {
-          "name": "Update deals and deploy Cloudflare Pages",
+          "name": "Tick (despertador externo)",
           "conclusion": "success",
-          "created_at": "2026-12-16T15:00:21Z",
-          "url": "https://github.com/fabiomps-tech/achadinhos-ofertas/actions/runs/49826785976"
+          "created_at": "2026-12-16T22:00:10Z",
+          "url": "https://github.com/fabiomps-tech/achadinhos-ofertas/actions/runs/49915500090"
+        },
+        {
+          "name": "Render and publish Shorts",
+          "conclusion": "success",
+          "created_at": "2026-12-16T21:00:21Z",
+          "url": "https://github.com/fabiomps-tech/achadinhos-ofertas/actions/runs/49903625522"
         }
       ]
     },
@@ -102,52 +102,52 @@
       "latest_status": "success",
       "runs": [
         {
-          "name": "Tick (despertador externo)",
-          "conclusion": "success",
-          "created_at": "2026-12-16T19:00:16Z",
-          "url": "https://github.com/fabiomps-tech/us-deals-engine/actions/runs/49878828780"
-        },
-        {
           "name": "Update deals and deploy Pages",
           "conclusion": "success",
-          "created_at": "2026-12-16T18:24:39Z",
-          "url": "https://github.com/fabiomps-tech/us-deals-engine/actions/runs/49871420958"
-        },
-        {
-          "name": "Update deals and deploy Pages",
-          "conclusion": "success",
-          "created_at": "2026-12-16T18:00:26Z",
-          "url": "https://github.com/fabiomps-tech/us-deals-engine/actions/runs/49866229769"
+          "created_at": "2026-12-17T01:06:50Z",
+          "url": "https://github.com/fabiomps-tech/us-deals-engine/actions/runs/49947640843"
         },
         {
           "name": "Tick (despertador externo)",
           "conclusion": "success",
-          "created_at": "2026-12-16T18:00:17Z",
-          "url": "https://github.com/fabiomps-tech/us-deals-engine/actions/runs/49866194352"
-        },
-        {
-          "name": "Tick (despertador externo)",
-          "conclusion": "success",
-          "created_at": "2026-12-16T17:00:17Z",
-          "url": "https://github.com/fabiomps-tech/us-deals-engine/actions/runs/49853330910"
+          "created_at": "2026-12-17T01:00:15Z",
+          "url": "https://github.com/fabiomps-tech/us-deals-engine/actions/runs/49946607915"
         },
         {
           "name": "Render Shorts and Pins",
           "conclusion": "success",
-          "created_at": "2026-12-16T16:00:26Z",
-          "url": "https://github.com/fabiomps-tech/us-deals-engine/actions/runs/49840149248"
-        },
-        {
-          "name": "Tick (despertador externo)",
-          "conclusion": "success",
-          "created_at": "2026-12-16T16:00:18Z",
-          "url": "https://github.com/fabiomps-tech/us-deals-engine/actions/runs/49840117280"
+          "created_at": "2026-12-17T00:36:39Z",
+          "url": "https://github.com/fabiomps-tech/us-deals-engine/actions/runs/49942925843"
         },
         {
           "name": "Update deals and deploy Pages",
           "conclusion": "success",
-          "created_at": "2026-12-16T15:00:30Z",
-          "url": "https://github.com/fabiomps-tech/us-deals-engine/actions/runs/49826822117"
+          "created_at": "2026-12-17T00:00:28Z",
+          "url": "https://github.com/fabiomps-tech/us-deals-engine/actions/runs/49937072935"
+        },
+        {
+          "name": "Tick (despertador externo)",
+          "conclusion": "success",
+          "created_at": "2026-12-17T00:00:17Z",
+          "url": "https://github.com/fabiomps-tech/us-deals-engine/actions/runs/49937039815"
+        },
+        {
+          "name": "Tick (despertador externo)",
+          "conclusion": "success",
+          "created_at": "2026-12-16T23:00:17Z",
+          "url": "https://github.com/fabiomps-tech/us-deals-engine/actions/runs/49926814275"
+        },
+        {
+          "name": "Render Shorts and Pins",
+          "conclusion": "success",
+          "created_at": "2026-12-16T22:20:19Z",
+          "url": "https://github.com/fabiomps-tech/us-deals-engine/actions/runs/49919479087"
+        },
+        {
+          "name": "Tick (despertador externo)",
+          "conclusion": "success",
+          "created_at": "2026-12-16T22:00:16Z",
+          "url": "https://github.com/fabiomps-tech/us-deals-engine/actions/runs/49915519516"
         }
       ]
     }
