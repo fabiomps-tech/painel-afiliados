@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T02:04:00-03:00",
+  "updated_at": "2026-12-17T23:03:00-03:00",
   "entries": [
     {
       "date": "2026-12-15",
@@ -274,6 +274,150 @@
         }
       },
       "notes": "Atualização 16/12 (02:04 BRT): YT BR 547 (+1 vs 00h59), YT EUA 222 (-6). ML Hub virou janela 09-16/12 com 136 cliques / 8 pedidos; Dash mantém 133 cliques / 8 pedidos / R$ 146 EM REVISÃO."
+    },
+    {
+      "date": "2026-12-17",
+      "collected_at": "2026-12-17T23:03:00-03:00",
+      "youtube": {
+        "br": {
+          "name": "Achadinhos e Ofertas Relâmpago",
+          "subscribers": 7,
+          "views_48h": 316,
+          "views_28d": 9131,
+          "watch_hours_28d": 5.8
+        },
+        "us": {
+          "name": "Daily Smart Finds US",
+          "subscribers": 1,
+          "views_48h": 38,
+          "views_28d": 5230,
+          "watch_hours_28d": 2.5
+        }
+      },
+      "affiliates": {
+        "mercado_livre": {
+          "period": "10 a 16/dez (Dash, atualizado 17/dez) · até 17/dez (Hub 7d)",
+          "clicks": 119,
+          "clicks_7d_hub": 128,
+          "buyers": 4,
+          "orders": 6,
+          "orders_7d_hub": 7,
+          "gross_sales_brl": 1388.34,
+          "estimated_earnings_brl": 104.6,
+          "estimated_earnings_7d_hub_brl": 128.16,
+          "status": "6 vendas EM REVISÃO (Dash) · 7 pedidos / R$ 128,16 no Hub 7d",
+          "breakdown": {
+            "parceria_ml": 61.66,
+            "parceria_vendedor": 42.94,
+            "patrocinado_marca": 0.0
+          }
+        },
+        "magalu": {
+          "store": "cacaofertasbrsp",
+          "period": "Dezembro/2026",
+          "clicks": null,
+          "orders_month": 0,
+          "gross_sales_month_brl": 0.0,
+          "earnings_month_brl": 0.0,
+          "accumulated_unpaid_brl": 34.09,
+          "level": "Iniciante (10 pts)",
+          "profile_progress_pct": 70,
+          "status": "Bloqueado por CAPTCHA/login em 17/12 (último saldo: R$ 34,09 acum.)"
+        },
+        "shopee": {
+          "period": "10 a 16/dez (7d)",
+          "clicks_day": 0,
+          "clicks_7d": 0,
+          "clicks_30d": 1,
+          "orders": 0,
+          "estimated_commission_brl": 0.0,
+          "status": "Sem pedidos"
+        },
+        "amazon_us": {
+          "store_id": "dailysmar0dac-20",
+          "last_updated": "Dec 17 2026 17:36 PST",
+          "clicks_month": 670,
+          "clicks_30d": 722,
+          "ordered_items": 0,
+          "shipped_items": 0,
+          "earnings_usd": 0.0,
+          "daily_clicks": [
+            {
+              "date": "2026-11-29",
+              "clicks": 9
+            },
+            {
+              "date": "2026-11-30",
+              "clicks": 43
+            },
+            {
+              "date": "2026-12-01",
+              "clicks": 90
+            },
+            {
+              "date": "2026-12-02",
+              "clicks": 136
+            },
+            {
+              "date": "2026-12-03",
+              "clicks": 131
+            },
+            {
+              "date": "2026-12-04",
+              "clicks": 5
+            },
+            {
+              "date": "2026-12-05",
+              "clicks": 52
+            },
+            {
+              "date": "2026-12-06",
+              "clicks": 22
+            },
+            {
+              "date": "2026-12-07",
+              "clicks": 24
+            },
+            {
+              "date": "2026-12-08",
+              "clicks": 130
+            },
+            {
+              "date": "2026-12-09",
+              "clicks": 12
+            },
+            {
+              "date": "2026-12-10",
+              "clicks": 10
+            },
+            {
+              "date": "2026-12-11",
+              "clicks": 4
+            },
+            {
+              "date": "2026-12-12",
+              "clicks": 7
+            },
+            {
+              "date": "2026-12-13",
+              "clicks": 15
+            },
+            {
+              "date": "2026-12-14",
+              "clicks": 5
+            },
+            {
+              "date": "2026-12-15",
+              "clicks": 11
+            },
+            {
+              "date": "2026-12-16",
+              "clicks": 16
+            }
+          ]
+        }
+      },
+      "notes": "Coleta 17/12 (23:03 BRT): YT BR 316 (48h) / 9.131 (28d); YT EUA 38 (48h) / 5.230 (28d). ML Dash 10-16/dez: 119 cliques / 6 pedidos / R$ 104,60 EM REVISÃO (Hub até 17/dez: 128 cliques / 7 pedidos / R$ 128,16). Amazon US atualizou até 16/12 (+11 em 15/12, +16 em 16/12). Magalu pediu CAPTCHA/login."
     }
   ]
 }
